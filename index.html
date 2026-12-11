@@ -9,7 +9,7 @@
   <meta name="author" content="RustyTube">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/styles.css?v=20261211c">
+  <link rel="stylesheet" href="assets/styles.css?v=20261211d">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="RustyTube 下载 · 桌面视频下载器">
@@ -316,10 +316,10 @@
           <details>
             <summary>macOS 提示“无法验证开发者”或“已损坏”怎么办？</summary>
             <div class="answer">
-              应用未做 Apple 公证，首次打开可能被 Gatekeeper 拦截。可以在「系统设置 → 隐私与安全性」中点击「仍要打开」；
-              如果提示已损坏，在终端执行：
-              <p><code>xattr -dr com.apple.quarantine /Applications/rustytube.app</code></p>
-              然后再打开应用。
+              应用未做 Apple 公证，首次打开可能被 Gatekeeper 拦截，提示「已损坏」或「无法验证开发者」。
+              在终端执行以下命令（需要输入开机密码）：
+              <p><code>sudo xattr -cr /Applications/rustytube.app</code></p>
+              然后再打开应用。每次安装或更新后执行一次即可；也可以在「系统设置 → 隐私与安全性」中点击「仍要打开」。
             </div>
           </details>
 
@@ -429,7 +429,7 @@
     <div class="noscript">下载列表需要启用 JavaScript。启用后刷新页面即可，或前往项目的 GitHub Releases 手动下载。</div>
   </noscript>
 
-  <script src="assets/config.js?v=20261211c"></script>
-  <script src="assets/app.js?v=20261211c" defer></script>
+  <script src="assets/config.js?v=20261211d"></script>
+  <script src="assets/app.js?v=20261211d" defer></script>
 </body>
 </html>

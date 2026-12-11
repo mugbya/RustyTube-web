@@ -1043,6 +1043,48 @@ code {
   margin-top: 16px;
 }
 
+/* macOS 安装后命令提示 */
+.cmd-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 620px;
+  margin: 16px auto 0;
+  padding: 10px 12px 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.cmd-row .cmd-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cmd-row .cmd-text::-webkit-scrollbar {
+  display: none;
+}
+
+.cmd-row .cmd-copy {
+  flex-shrink: 0;
+  margin: 0;
+  min-width: 64px;
+}
+
+.notice .cmd-hint {
+  margin: 12px auto 0;
+  max-width: 620px;
+  font-size: 0.78rem;
+  color: var(--muted-2);
+}
+
 .dl-foot {
   display: flex;
   flex-wrap: wrap;

@@ -87,7 +87,9 @@
     alert:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
     inbox:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>'
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>',
+    terminal:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>'
   };
 
   var state = {
@@ -895,6 +897,66 @@
     var grid = el('div', 'os-panel' + (files.length === 1 ? ' is-single' : ''));
     files.forEach(function (item) { grid.appendChild(fileCard(item)); });
     host.appendChild(grid);
+
+    /* macOS 安装包未做 Apple 公证，提示安装后清除隔离属性 */
+    if (state.os === 'macos') host.appendChild(macInstallNotice());
+  }
+
+  /* macOS 安装后需要执行的命令：清除 Gatekeeper 隔离属性 */
+  var MAC_XATTR_CMD = 'sudo xattr -cr /Applications/rustytube.app';
+
+  function macInstallNotice() {
+    var box = noticeBox(
+      ICONS.terminal,
+      'macOS 安装完成后需执行一条命令',
+      '安装包暂未做 Apple 公证，直接打开可能提示「已损坏，无法打开」或「无法验证开发者」。' +
+        '安装完成后，在「终端」执行以下命令并输入开机密码，然后再打开应用：'
+    );
+
+    var cmdRow = el('div', 'cmd-row');
+    var code = el('code', 'cmd-text', MAC_XATTR_CMD);
+    code.title = MAC_XATTR_CMD;
+    cmdRow.appendChild(code);
+
+    var copy = el('button', 'btn btn-ghost btn-sm cmd-copy', '复制');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', '复制命令');
+    copy.addEventListener('click', function () {
+      var mark = function () {
+        copy.textContent = '已复制';
+        window.setTimeout(function () { copy.textContent = '复制'; }, 2000);
+      };
+      var fallback = function () {
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        var range = document.createRange();
+        range.selectNodeContents(code);
+        selection.addRange(range);
+        try {
+          if (document.execCommand('copy')) mark();
+        } catch (error) {
+          /* 剪贴板不可用时忽略，用户可手动选中复制 */
+        }
+        selection.removeAllRanges();
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(MAC_XATTR_CMD).then(mark, fallback);
+      } else {
+        fallback();
+      }
+    });
+    cmdRow.appendChild(copy);
+    box.appendChild(cmdRow);
+
+    box.appendChild(
+      el(
+        'p',
+        'cmd-hint',
+        '也可以在「系统设置 → 隐私与安全性」里点击「仍要打开」。这条命令只需在每次安装或更新后执行一次。'
+      )
+    );
+    return box;
   }
 
   function noticeBox(icon, title, text) {
