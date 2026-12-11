@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RustyTube 下载 · 桌面视频下载器</title>
+  <meta name="description" content="RustyTube 是一款基于 Tauri 的桌面视频下载器：支持 m3u8 与网页视频解析、并发下载、批量选集和分片自动合并。Windows / macOS / Linux 官方安装包下载。">
+  <meta name="theme-color" content="#0a0c14">
+  <meta name="author" content="RustyTube">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css?v=20261211c">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RustyTube 下载 · 桌面视频下载器">
+  <meta property="og:description" content="粘贴链接或 m3u8 文本，自动解析、并发下载，分片自动合并。支持 Windows / macOS / Linux。">
+  <meta property="og:image" content="assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RustyTube 下载">
+  <meta name="twitter:description" content="桌面视频下载器：m3u8 解析、并发下载、批量选集、自动合并。">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RustyTube",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "1.0.0",
+    "description": "基于 Tauri 的桌面视频下载器，支持 m3u8 与网页视频解析、并发下载、批量选集和分片自动合并。",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "license": "https://www.apache.org/licenses/LICENSE-2.0"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#download">跳到下载</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="RustyTube 首页">
+        <img src="assets/icon.png" width="32" height="32" alt="">
+        <span class="brand-name">Rusty<span>Tube</span></span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#start">使用</a>
+        <a href="#download">下载</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="ghost-link" data-github-link hidden href="#" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="#download" data-hero-cta>下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 首屏 ===== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span>Windows · macOS · Linux 桌面端</span>
+          <h1>想看的视频<br><span class="grad">稳稳下载到本地</span></h1>
+          <p class="lede">
+            RustyTube 是一款基于 Tauri 的桌面视频下载器。粘贴 m3u8 或网页链接，自动解析、并发下载，
+            还能把分片合并成一个完整文件。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download" data-hero-cta>
+              <span data-cta-text>下载最新版</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#features">了解功能</a>
+          </div>
+
+          <ul class="hero-meta">
+            <li><span data-version>v1.0.0</span></li>
+            <li>免费使用</li>
+            <li>无需登录</li>
+            <li>本地处理</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="app-window">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">RustyTube</span>
+              <span class="win-settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.36.36.7.6 1 .28.28.68.4 1.1.4h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6.6Z"/></svg>
+              </span>
+            </div>
+
+            <div class="win-body">
+              <div class="mock-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+                <span class="mock-url">https://example.com/video/index.m3u8</span>
+                <span class="mock-go">解析</span>
+              </div>
+
+              <div class="mock-head">
+                <b>下载队列</b>
+                <span>并发 3 · 保存到本地</span>
+              </div>
+
+              <div class="mock-task done">
+                <span class="task-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+                </span>
+                <span class="task-body">
+                  <span class="task-name">示例视频 · 第 01 集 <span class="task-status">已完成 · 合并完成</span></span>
+                  <span class="progress"><i style="--p:100%"></i></span>
+                </span>
+                <span class="task-pct">100%</span>
+              </div>
+
+              <div class="mock-task">
+                <span class="task-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                </span>
+                <span class="task-body">
+                  <span class="task-name">示例视频 · 第 02 集 <span class="task-status">下载中 · 4.2 MB/s</span></span>
+                  <span class="progress"><i style="--p:68%"></i></span>
+                </span>
+                <span class="task-pct">68%</span>
+              </div>
+
+              <div class="mock-task">
+                <span class="task-icon wait">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <span class="task-body">
+                  <span class="task-name">示例视频 · 第 03 集 <span class="task-status">排队中</span></span>
+                  <span class="progress"><i style="--p:18%"></i></span>
+                </span>
+                <span class="task-pct">18%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip chip-merge">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><strong>分片自动合并</strong><br>无需手动处理</span>
+          </div>
+
+          <div class="float-chip chip-concurrency">
+            <span class="ic cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12z"/></svg>
+            </span>
+            <span><strong>多任务并发</strong><br>进度实时可见</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 下载 ===== -->
+    <section class="section download-section" id="download">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Download</p>
+          <h2>选择你的系统</h2>
+          <p>安装包通过腾讯云 COS 直连分发。页面会自动识别你的系统，并标记推荐版本。</p>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="选择操作系统">
+          <button class="os-tab" type="button" role="tab" id="tab-windows" data-os="windows" aria-selected="false" aria-controls="os-panels" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.1 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.6h7.1v6.9L3 18.4zM11.4 12.6H21V21l-9.6-1.4z"/></svg>
+            <span>Windows</span>
+            <span class="tab-count" data-count="windows">0</span>
+          </button>
+          <button class="os-tab" type="button" role="tab" id="tab-macos" data-os="macos" aria-selected="false" aria-controls="os-panels" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
+            <span>macOS</span>
+            <span class="tab-count" data-count="macos">0</span>
+          </button>
+          <button class="os-tab" type="button" role="tab" id="tab-linux" data-os="linux" aria-selected="false" aria-controls="os-panels" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+            <span>Linux</span>
+            <span class="tab-count" data-count="linux">0</span>
+          </button>
+        </div>
+
+        <div class="dl-meta" aria-live="polite">
+          <span id="download-summary">正在获取安装包列表…</span>
+          <span class="source-pill" id="download-source" hidden></span>
+        </div>
+
+        <div id="os-panels" role="tabpanel" aria-labelledby="tab-windows"></div>
+
+        <div class="dl-foot">
+          <span>找不到合适的版本？</span>
+          <a class="inline-link" data-github-link hidden href="#" target="_blank" rel="noopener">前往 GitHub Releases</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="retry-download">重新获取列表</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 功能 ===== -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>为稳定下载而做</h2>
+          <p>从解析到合并，常用的下载流程都放在一个窗口里完成。</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.6l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.6l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            </span>
+            <h3>链接与文本都能下</h3>
+            <p>支持 m3u8 链接、视频网页地址，也可以直接粘贴 <code>#EXTM3U</code> 文本，无需先保存成文件。</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12z"/></svg>
+            </span>
+            <h3>并发任务，实时进度</h3>
+            <p>多个下载任务同时进行，速度、进度和日志一目了然，完成后自动收尾。</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>
+            </span>
+            <h3>批量选集与合并</h3>
+            <p>扫描作品页并勾选剧集，按顺序下载，再把分片合并成一个完整视频。</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
+            </span>
+            <h3>内置 ffmpeg</h3>
+            <p>安装包自带 ffmpeg，分片合并开箱即用，不需要额外配置环境变量。</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>代理与 TLS 选项</h3>
+            <p>支持自定义代理；遇到证书异常的站点，可以临时跳过 TLS 校验后再下载。</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+            </span>
+            <h3>本地运行，开源可查</h3>
+            <p>下载内容直接写入本地磁盘，不经过第三方服务器；项目基于 Apache-2.0 开源。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 使用步骤 ===== -->
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Quick start</p>
+          <h2>三步开始</h2>
+          <p>安装后不需要注册账号，打开就能用。</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <p class="step-num">STEP 01</p>
+            <h3>下载并安装</h3>
+            <p>在上方选择对应系统的安装包，安装完成后打开 RustyTube。</p>
+          </article>
+          <article class="step">
+            <p class="step-num">STEP 02</p>
+            <h3>粘贴链接</h3>
+            <p>输入 m3u8 或网页视频地址，也可以直接粘贴 <code>#EXTM3U</code> 文本。</p>
+          </article>
+          <article class="step">
+            <p class="step-num">STEP 03</p>
+            <h3>开始下载</h3>
+            <p>选择保存目录后点击下载，分片会自动合并为完整文件。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 更新日志 ===== -->
+    <section class="section" id="changelog" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Changelog</p>
+          <h2>更新日志</h2>
+          <p>当前版本的主要变化。</p>
+        </div>
+        <div class="log" id="changelog-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== 常见问题 ===== -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>常见问题</h2>
+          <p>安装或使用前，可以先看看这些。</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>macOS 提示“无法验证开发者”或“已损坏”怎么办？</summary>
+            <div class="answer">
+              应用未做 Apple 公证，首次打开可能被 Gatekeeper 拦截。可以在「系统设置 → 隐私与安全性」中点击「仍要打开」；
+              如果提示已损坏，在终端执行：
+              <p><code>xattr -dr com.apple.quarantine /Applications/rustytube.app</code></p>
+              然后再打开应用。
+            </div>
+          </details>
+
+          <details>
+            <summary>Windows 提示“Windows 已保护你的电脑”怎么办？</summary>
+            <div class="answer">
+              点击「更多信息 → 仍要运行」即可。安装包未做代码签名，SmartScreen 会对新发布的应用给出提示。
+            </div>
+          </details>
+
+          <details>
+            <summary>支持哪些系统和架构？</summary>
+            <div class="answer">
+              Windows 10 / 11 64 位；macOS（Intel 与 Apple Silicon）；Linux x86_64（AppImage / deb / rpm）。
+              具体以本页下载列表为准。
+            </div>
+          </details>
+
+          <details>
+            <summary>安装包为什么比较大？</summary>
+            <div class="answer">
+              安装包内置了 ffmpeg，用于下载后的分片合并，因此体积会比纯下载器大一些，但不需要再单独安装依赖。
+            </div>
+          </details>
+
+          <details>
+            <summary>如何更新到新版本？</summary>
+            <div class="answer">
+              下载新版本安装包覆盖安装即可。应用设置保存在本机的应用数据目录，通常会在升级后保留。
+            </div>
+          </details>
+
+          <details>
+            <summary>会上传我的下载内容吗？</summary>
+            <div class="answer">
+              不会。应用只会上报匿名使用统计（应用版本、操作系统、IP 归属地），不包含下载链接、抓取内容或具体任务信息。
+            </div>
+          </details>
+
+          <details>
+            <summary>为什么下载列表里只有一个版本？</summary>
+            <div class="answer">
+              每个平台、架构和安装格式只展示最新版本，历史版本不会显示在页面上，但仍保留在下载源中。
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 底部 CTA ===== -->
+    <section class="cta-band">
+      <div class="wrap">
+        <div class="cta-card">
+          <div>
+            <h2>准备好把视频收进本地了吗？</h2>
+            <p>免费使用，支持 Windows、macOS 与 Linux。</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="#download" data-hero-cta>
+            <span data-cta-text>下载 RustyTube</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icon.png" width="30" height="30" alt="">
+            <span class="brand-name">Rusty<span>Tube</span></span>
+          </a>
+          <p>基于 Tauri + Rust 构建的桌面视频下载器。下载内容只保存在你的电脑上。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>产品</h4>
+          <a href="#features">功能特性</a>
+          <a href="#download">下载安装</a>
+          <a href="#changelog" data-changelog-link hidden>更新日志</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>支持</h4>
+          <a href="#faq">常见问题</a>
+          <a data-issues-link hidden href="#" target="_blank" rel="noopener">问题反馈</a>
+          <a data-github-link hidden href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>关于</h4>
+          <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0 许可证</a>
+          <a href="#faq">使用统计说明</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> RustyTube</span>
+        <span>本页面为静态站点，安装包由腾讯云 COS 提供下载。</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">下载列表需要启用 JavaScript。启用后刷新页面即可，或前往项目的 GitHub Releases 手动下载。</div>
+  </noscript>
+
+  <script src="assets/config.js?v=20261211c"></script>
+  <script src="assets/app.js?v=20261211c" defer></script>
+</body>
+</html>

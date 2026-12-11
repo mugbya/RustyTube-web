@@ -1,0 +1,51 @@
+# RustyTube 下载页自动部署
+#
+# 使用前需要做两件事：
+#
+# 1. 修改下面 env 里三处占位符（服务器地址、用户名、目标目录）。
+# 2. 在 GitHub 仓库 Settings -> Secrets and variables -> Actions 添加 secret：
+#      SSH_PRIVATE_KEY = 一把专门用于部署的 SSH 私钥
+#    （生成方式：ssh-keygen -t ed25519 -f rustytube_deploy -C "rustytube-deploy"
+#      公钥追加到服务器 ~/.ssh/authorized_keys，私钥内容整段粘进 secret。）
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # 允许在 GitHub 页面手动触发
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SERVER_HOST: your-server-ip-or-domain # TODO: 改成服务器 IP 或域名
+      SERVER_USER: root # TODO: 改成 SSH 登录用户
+      REMOTE_PATH: /var/www/rustytube-web # TODO: Nginx root 目录，两边保持一致
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p 22 "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync to server
+        run: |
+          rsync -az --delete \
+            --exclude '.git*' \
+            --exclude '.github' \
+            --exclude 'deploy' \
+            --exclude 'README.md' \
+            ./ "$SERVER_USER@$SERVER_HOST:$REMOTE_PATH"/
+
+      - name: Verify
+        run: |
+          ssh -o BatchMode=yes "$SERVER_USER@$SERVER_HOST" \
+            "test -f $REMOTE_PATH/index.html && echo 'Deploy OK: index.html present'"

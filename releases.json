@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "releaseDate": "2026-12-11",
+  "files": [
+    {
+      "name": "rustytube_1.0.0_aarch64.dmg",
+      "url": "https://rustytube-1256812051.cos.ap-guangzhou.myqcloud.com/updates/macos/arm64/rustytube_1.0.0_aarch64.dmg",
+      "size": 9843607,
+      "date": "2026-12-11"
+    }
+  ]
+}
