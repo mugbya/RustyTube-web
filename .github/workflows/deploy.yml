@@ -10,7 +10,7 @@ concurrency:
   group: deploy
   cancel-in-progress: true
 
-# 使用仓库 Secrets：SSH_HOST / SSH_USER / SSH_PRIVATE_KEY，可选 SSH_PORT（默认 22），
+# 使用仓库 Secrets：SERVER_HOST / SERVER_USER / SSH_PRIVATE_KEY，可选 SSH_PORT（默认 22），
 # 命名与 rtp-stream-analyzer 保持一致。
 # 注意：Secrets 是按仓库隔离的，本仓库也需要配置同一套。
 jobs:
@@ -18,8 +18,8 @@ jobs:
     name: Deploy to server
     runs-on: ubuntu-latest
     env:
-      SSH_HOST: ${{ secrets.SSH_HOST }}
-      SSH_USER: ${{ secrets.SSH_USER }}
+      SERVER_HOST: ${{ secrets.SERVER_HOST }}
+      SERVER_USER: ${{ secrets.SERVER_USER }}
       SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
       REMOTE_PATH: /opt/rustytube-web # Nginx root，需与 deploy/nginx.conf 的 root 一致
     steps:
@@ -27,14 +27,14 @@ jobs:
 
       - name: Set up SSH key
         run: |
-          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ]; then
-            echo "::error::缺少 SSH_HOST / SSH_USER，请在本仓库 Settings -> Secrets and variables -> Actions 里配置"
+          if [ -z "$SERVER_HOST" ] || [ -z "$SERVER_USER" ]; then
+            echo "::error::缺少 SERVER_HOST / SERVER_USER，请在本仓库 Settings -> Secrets and variables -> Actions 里配置"
             exit 1
           fi
           mkdir -p ~/.ssh
           printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -p "$SSH_PORT" -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       # 纯静态站点，直接同步整个目录
       - name: Sync files
@@ -46,10 +46,10 @@ jobs:
             --exclude 'README.md' \
             --exclude '.DS_Store' \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes" \
-            ./ "$SSH_USER@$SSH_HOST":$REMOTE_PATH/
+            ./ "$SERVER_USER@$SERVER_HOST":$REMOTE_PATH/
 
       - name: Verify
         run: |
           ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes \
-            "$SSH_USER@$SSH_HOST" \
+            "$SERVER_USER@$SERVER_HOST" \
             "test -f $REMOTE_PATH/index.html && echo '✅ 部署完成：index.html 已同步'"
